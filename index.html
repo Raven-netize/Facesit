@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solana Memecoin Analyzer</title>    
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔍 Solana Memecoin Analyzer</h1>
+            <p>Advanced blockchain data extraction for ML trading bot development</p>
+        </div>
+        
+        <div class="main-content">
+            <div class="input-section">
+                <div class="form-group">
+                    <label for="tokenAddress">Memecoin Token Address:</label>
+                    <select id="tokenAddress">
+                        <option value="">Select a token to analyze</option>
+                        <option value="FojBvYkSH1ebA9PFxtd4X3LWhv6AnQgh5Cyvh56GBAGS">FojBvYkSH1ebA9PFxtd4X3LWhv6AnQgh5Cyvh56GBAGS</option>
+                        <option value="Hek17paSjfLEECT2gnuSykdgBaxh45m1mw4kGcWLMZE7">Hek17paSjfLEECT2gnuSykdgBaxh45m1mw4kGcWLMZE7</option>
+                        <option value="2udmwuDYZxLQWkgX6CmNJAmtYDtaz8BCfVg7Rh35h4fQ">2udmwuDYZxLQWkgX6CmNJAmtYDtaz8BCfVg7Rh35h4fQ</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="walletAddress">Target Wallet Address (Optional - for specific wallet analysis):</label>
+                    <input type="text" id="walletAddress" placeholder="Enter wallet address to analyze specific trading patterns">
+                </div>
+                
+                <button class="analyze-btn" onclick="analyzeToken()">
+                    🚀 Start Advanced Analysis
+                </button>
+            </div>
+            
+            <div class="results-section" id="resultsSection">
+                <div class="loading" id="loadingSection">
+                    <div class="spinner"></div>
+                    <p>Extracting comprehensive blockchain data...</p>
+                    <p><small>Analyzing token metadata, transaction history, liquidity pools, and market conditions</small></p>
+                </div>
+                
+                <div id="tokenInfo" class="token-info" style="display: none;">
+                    <h3>📊 Token Analysis Results</h3>
+                    <div class="info-grid" id="tokenInfoGrid">
+                        <!-- Token info will be populated here -->
+                    </div>
+                </div>
+                
+                <div class="transactions-table" id="transactionsTable" style="display: none;">
+                    <div class="table-header">
+                        📈 Transaction History & Market Analysis
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                    <th>Price (SOL)</th>
+                                    <th>Market Cap</th>
+                                    <th>Liquidity</th>
+                                    <th>Buyers Count</th>
+                                    <th>P&L</th>
+                                    <th>Wallet</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactionsBody">
+                                <!-- Transactions will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="export-section" id="exportSection" style="display: none;">
+                    <h3>📁 Export Analysis Data</h3>
+                    <p>Download comprehensive datasets for ML model training</p>
+                    <button class="export-btn" onclick="exportToCSV()">📊 Export to CSV</button>
+                    <button class="export-btn" onclick="exportToJSON()">🔧 Export to JSON</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
